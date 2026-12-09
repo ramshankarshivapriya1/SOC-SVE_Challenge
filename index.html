@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qualcomm VLSI + AI Challenge</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#172536;background:#f4f7fb}*{box-sizing:border-box}
+body{margin:0;padding:22px}.wrap{max-width:760px;margin:auto}.hero{background:linear-gradient(125deg,#142d50,#24578b);color:white;padding:25px;border-radius:15px}
+h1{font-size:28px;margin:18px 0 8px}.panel{background:white;border:1px solid #dce3ec;border-radius:13px;padding:19px;margin-top:15px}
+.muted{color:#64748b;line-height:1.6}.pill{display:inline-block;background:#edf2f8;border-radius:20px;padding:6px 10px;font-size:12px}
+button{cursor:pointer;border:0;border-radius:9px;padding:12px 17px;font-weight:700}.primary{background:#1769aa;color:white}.secondary{background:white;border:1px solid #cbd5e1;color:#172536}
+input[type=text]{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;margin-top:8px;font-size:15px}
+.option{display:flex;gap:10px;padding:13px;border:1px solid #dce3ec;border-radius:9px;margin-top:9px;cursor:pointer}.option.selected{border:2px solid #2783cb;background:#f0f7ff}
+.progress{height:8px;background:#e2e8f0;border-radius:10px;overflow:hidden}.progress div{height:100%;background:#2783cb}
+.navq{width:36px;height:36px;padding:0;background:white;border:1px solid #cbd5e1;color:#172536}.navq.done{background:#1769aa;color:white}.navq.current{outline:2px solid #2783cb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{text-align:center;background:#f1f5f9;padding:15px;border-radius:10px}
+.error{color:#b91c1c;font-size:13px;margin-top:8px}@media(max-width:480px){body{padding:12px}h1{font-size:24px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><div style="font-size:12px;letter-spacing:2px">TECHNICAL KNOWLEDGE SERIES · VLSI × AI</div><h1>Qualcomm Technical Challenge</h1><div>Think fast. Think technically. Prove your knowledge.</div><p>10 Questions · 5 Minutes · 50 Question Pool</p></header>
+<div id="app">
+<section class="panel"><h2>Welcome, Engineer!</h2><p class="muted">Enter your Qualcomm ID to begin. You will receive 10 randomly selected questions from a pool of 50.</p><label><b>Qualcomm ID</b><input id="uid" type="text" maxlength="80" placeholder="Enter your Qualcomm ID"></label><div id="err" class="error"></div><button class="primary" id="start" style="width:100%;margin-top:15px">Start Challenge →</button></section>
+<section class="panel"><b>Challenge rules</b><p class="muted">10 randomly selected questions · Four options per question · 1 point per correct answer · 5-minute countdown · Automatic submission at zero · One attempt per ID on this browser.</p></section>
+</div></main>
+<script>
+const BANK = [
+["What does RTL stand for?",["Register Transfer Level","Real Time Logic","Run Time Language","Register Timing Loop"],0,"Digital Design"],
+["Which gate outputs 1 only when all inputs are 1?",["OR","XOR","AND","NOR"],2,"Digital Design"],
+["What is the primary purpose of a flip-flop?",["Store one bit","Amplify a signal","Generate a clock","Convert analog to digital"],0,"Digital Design"],
+["Which Verilog construct is commonly used for combinational logic?",["always_ff","always_comb","initial","posedge"],1,"RTL"],
+["What does setup time specify?",["Stability after clock edge","Minimum data stability before clock edge","Clock pulse width","Time between resets"],1,"Timing"],
+["What is hold time?",["Minimum data stability after active clock edge","Maximum circuit delay","Clock-to-Q delay","Reset recovery"],0,"Timing"],
+["What is metastability?",["Temporary uncertain state of a storage element","Permanent short circuit","Clock frequency mismatch","Synthesis error"],0,"Timing"],
+["Which circuit commonly synchronizes an asynchronous single-bit input?",["Single inverter","Two-flip-flop synchronizer","Ripple counter","Multiplexer"],1,"CDC"],
+["What does FSM stand for?",["Fast State Module","Finite State Machine","Frequency Switching Mode","Full System Memory"],1,"Digital Design"],
+["Which modeling style describes intended hardware behavior?",["Behavioral modeling","Physical layout","Transistor modeling","Floorplanning"],0,"RTL"],
+["What is the purpose of static timing analysis?",["Check timing constraints without simulation vectors","Measure temperature","Verify software","Calculate transistor size"],0,"Timing"],
+["What does STA stand for?",["Static Timing Analysis","Signal Transfer Architecture","Standard Test Application","System Timing Alignment"],0,"Timing"],
+["Which action can reduce dynamic power?",["Increase switching activity","Reduce supply voltage","Increase clock frequency","Add transitions"],1,"Low Power"],
+["Dynamic power is approximately proportional to:",["Activity × capacitance × voltage squared × frequency","Voltage × resistance","Current × resistance","Capacitance divided by voltage"],0,"Low Power"],
+["What is clock gating used for?",["Reduce unnecessary clock switching","Increase memory capacity","Fix hold violations","Generate reset"],0,"Low Power"],
+["What is the primary purpose of a PLL?",["Generate a clock at a desired frequency and phase relationship","Store configuration","Perform synthesis","Convert parallel data to serial"],0,"Clocking"],
+["What is the primary function of a DLL?",["Adjust clock phase using a controlled delay line","Generate packets","Store clock configuration","Perform frequency division only"],0,"Clocking"],
+["What does a multiplexer do?",["Select one of multiple inputs","Store data permanently","Generate a clock","Detect parity only"],0,"Digital Design"],
+["What does a decoder do?",["Convert encoded input into selected output lines","Combine clocks","Store a word","Amplify signals"],0,"Digital Design"],
+["What is pipelining in processor design?",["Divide processing into stages to improve throughput","Remove all registers","Reduce instruction count to zero","Increase memory latency"],0,"Architecture"],
+["What is cache memory primarily used for?",["Reduce average data access latency","Replace the CPU","Increase DRAM refresh rate","Generate interrupts"],0,"Architecture"],
+["What does SRAM stand for?",["Static Random Access Memory","Sequential Read Access Memory","Synchronous Random Access Module","Static Register Array Memory"],0,"Memory"],
+["Which statement about DRAM is correct?",["It stores data using capacitors and requires refresh","It never needs refresh","It is always faster than SRAM","It stores data only in flip-flops"],0,"Memory"],
+["What is the role of a memory controller?",["Manage communication between processor and memory","Generate AI models","Control brightness only","Perform transistor placement"],0,"Memory"],
+["LPDDR primarily targets:",["Low-power mobile and embedded applications","High-voltage motors","Optical communication","Mechanical storage"],0,"Memory"],
+["What is 2n prefetch in DRAM?",["The internal array transfers two data units per external transfer unit","DRAM uses two clock pins","Two ranks always operate together","Memory refreshes twice per cycle"],0,"Memory"],
+["What is bank interleaving?",["Distribute accesses across banks to improve parallelism","Combine power supplies","Reduce memory cells","Encode parity"],0,"Memory"],
+["What is the primary purpose of ECC memory?",["Detect and potentially correct data errors","Increase clock frequency","Reduce chip area","Replace address decoding"],0,"Memory"],
+["What does AXI stand for?",["Advanced eXtensible Interface","Automated eXternal Interrupt","Advanced eXecution Instruction","Asynchronous eXchange Input"],0,"Interfaces"],
+["Which AMBA interface is designed for simple, low-bandwidth peripheral access?",["AXI","APB","ACE","CHI"],1,"Interfaces"],
+["What is DMA used for?",["Transfer data with reduced CPU involvement","Generate CPU instructions","Replace cache","Perform clock recovery"],0,"Architecture"],
+["What is an arbiter in digital design?",["Select a requester for a shared resource","Convert analog signals","Store instructions","Generate reset"],0,"Architecture"],
+["What is a crossbar switch?",["A fabric connecting multiple inputs to multiple outputs","A memory cell","A clock divider","A scan chain"],0,"Architecture"],
+["What is a scan chain used for?",["Improve controllability and observability during manufacturing test","Increase cache size","Reduce supply voltage","Synchronize clocks"],0,"DFT"],
+["What is ATPG?",["Automatic Test Pattern Generation","Advanced Timing Pulse Generator","Automated Transistor Placement Grid","Analog Test Processing Group"],0,"DFT"],
+["What is a semiconductor PDK?",["Process Design Kit with technology-specific design information","Processor debugging kernel","Power delivery clock","Package data key"],0,"Physical Design"],
+["What is floorplanning?",["Planning placement of major blocks and macros on a chip","Writing RTL tests","Generating clock pulses","Programming a microcontroller"],0,"Physical Design"],
+["What is clock tree synthesis?",["Building a clock distribution network","Generating test vectors","Designing an instruction set","Creating memory contents"],0,"Physical Design"],
+["What is IR drop?",["Voltage drop in the power distribution network due to current flow","Clock phase error","Instruction register overflow","Increase in signal frequency"],0,"Physical Design"],
+["What is crosstalk in VLSI?",["Unwanted coupling between neighboring signal wires","Memory refresh","Reset sequence","Compilation warning"],0,"Physical Design"],
+["What is machine learning?",["Systems learning patterns from data","Manually writing every output","Semiconductor fabrication","Memory addressing"],0,"AI"],
+["Which ML type uses labeled training data?",["Unsupervised learning","Supervised learning","Reinforcement learning only","Unlabeled clustering"],1,"AI"],
+["What is overfitting?",["Learning training data too specifically and generalizing poorly","Having no parameters","Being unable to learn","Always predicting the mean"],0,"AI"],
+["What is the purpose of a loss function?",["Measure prediction error during training","Increase clock speed","Store weights permanently","Generate labels"],0,"AI"],
+["What does a neural network consist of?",["Interconnected computational units arranged in layers","Only database tables","Only decision trees","Memory banks"],0,"AI"],
+["What is an activation function used for?",["Introduce non-linearity into a neural network","Store input data","Reduce memory refresh","Synchronize clocks"],0,"AI"],
+["A GPU is particularly effective at:",["Highly parallel computations","Only sequential file operations","Replacing every CPU function","Managing DRAM refresh alone"],0,"AI Hardware"],
+["What is quantization in AI inference?",["Represent model values with lower numerical precision","Increase training labels","Remove every network layer","Convert a model into a database"],0,"AI Hardware"],
+["What is the main benefit of neural network pruning?",["Remove less important weights to reduce model complexity","Increase parameters","Make all weights identical","Eliminate training data"],0,"AI Hardware"],
+["What is an NPU designed to accelerate?",["Neural network and AI workloads","Mechanical processing","Disk formatting","Display refresh timing"],0,"AI Hardware"]
+];
+const KEY="qualcomm_challenge_attempts_v1";let attempts={};try{attempts=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+let quiz=null,tick=null;
+const app=document.getElementById("app"),$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(attempts))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const time=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+function begin(){
+ let id=$("uid").value.trim(),key=id.toLowerCase();$("err").textContent="";
+ if(!id){$("err").textContent="Please enter your Qualcomm ID.";return}
+ if(attempts[key]){$("err").textContent="An attempt is already registered for this ID on this browser.";return}
+ quiz={id,key,start:Date.now(),idx:0,answers:Array(10).fill(null),qs:shuffle(BANK.map((q,i)=>({i,opts:shuffle(q[1].map((v,j)=>({v,ok:j===q[2]})))}))).slice(0,10)};
+ attempts[key]={status:"inprogress",id,start:quiz.start,qs:quiz.qs,answers:quiz.answers};save();render();
+}
+function left(){return Math.max(0,300-Math.floor((Date.now()-quiz.start)/1000))}
+function render(){
+ clearInterval(tick);let n=quiz.idx,q=quiz.qs[n],data=BANK[q.i],answered=quiz.answers.filter(x=>x!==null).length;
+ app.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px"><span class="pill">Participant: ${esc(quiz.id)}</span><b class="pill" id="clock">05:00</b></div>
+ <div class="progress" style="margin-top:13px"><div style="width:${answered*10}%"></div></div><p class="muted">${answered}/10 answered · Question ${n+1} of 10</p>
+ <section class="panel"><div class="pill">${esc(data[3])}</div><h2 style="line-height:1.45">${esc(data[0])}</h2>
+ ${q.opts.map((o,j)=>`<label class="option ${quiz.answers[n]===j?"selected":""}"><input type="radio" name="ans" value="${j}" ${quiz.answers[n]===j?"checked":""}>${String.fromCharCode(65+j)}. ${esc(o.v)}</label>`).join("")}</section>
+ <section class="panel"><b>Question navigation</b><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${quiz.qs.map((_,i)=>`<button class="navq ${quiz.answers[i]!==null?"done":""} ${i===n?"current":""}" data-i="${i}">${i+1}</button>`).join("")}</div>
+ <div style="display:flex;justify-content:space-between;gap:8px;margin-top:17px"><button class="secondary" id="prev" ${n===0?"disabled":""}>← Previous</button>${n===9?'<button class="primary" id="submit">Submit quiz</button>':'<button class="primary" id="next">Next →</button>'}</div></section>
+ <p class="muted" style="text-align:center;font-size:12px">Your quiz automatically submits when the timer reaches zero.</p>`;
+ app.querySelectorAll('input[name="ans"]').forEach(el=>el.addEventListener("change",()=>{quiz.answers[n]=+el.value;attempts[quiz.key].answers=quiz.answers;save();render()}));
+ app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{quiz.idx=+b.dataset.i;render()});
+ $("prev").onclick=()=>{quiz.idx--;render()};if($("next"))$("next").onclick=()=>{quiz.idx++;render()};if($("submit"))$("submit").onclick=()=>finish(false);
+ updateClock();tick=setInterval(updateClock,250);
+}
+function updateClock(){let el=$("clock");if(!el)return;let s=left();el.textContent=time(s);if(s<=60)el.style.color="#b91c1c";if(s<=0)finish(true)}
+function finish(auto){
+ if(!quiz||attempts[quiz.key]?.status==="completed")return;clearInterval(tick);
+ let score=0,duration=Math.min(300,Math.floor((Date.now()-quiz.start)/1000));
+ let review=quiz.qs.map((q,i)=>{let correct=q.opts.findIndex(o=>o.ok),sel=quiz.answers[i];if(sel!==null&&q.opts[sel].ok)score++;return {q:BANK[q.i][0],opts:q.opts,correct,sel}});
+ attempts[quiz.key]={status:"completed",id:quiz.id,score,duration,auto,finished:Date.now()};save();quiz=null;
+ app.innerHTML=`<section class="panel" style="text-align:center"><div style="font-size:38px">${score>=8?"🏆":score>=5?"🎯":"📘"}</div><h2>Challenge completed!</h2><p class="muted">${auto?"Time expired. Your quiz was automatically submitted.":"Your answers were submitted successfully."}</p><div style="font-size:48px;font-weight:bold">${score}<small style="font-size:20px"> / 10</small></div><p>${score*10}% score</p><div class="grid"><div class="stat"><small>TIME TAKEN</small><h2>${time(duration)}</h2></div><div class="stat"><small>CORRECT</small><h2>${score}/10</h2></div></div><p class="muted">Participant: ${esc(attempts[review.length?Object.keys(attempts).find(k=>attempts[k].id===review[0]?.id):""]?.id||"")}</p><p class="muted">Your attempt is locked on this browser.</p></section>
+ <section class="panel"><h3>Answer review</h3>${review.map((r,i)=>`<div style="padding:12px 0;border-top:1px solid #dce3ec"><b>${i+1}. ${esc(r.q)}</b><p style="color:${r.sel===r.correct?"#16845b":"#b91c1c"}">${r.sel===null?"Not answered":r.sel===r.correct?"✓ Correct":"✕ Incorrect"}</p><small class="muted">Correct answer: ${String.fromCharCode(65+r.correct)}. ${esc(r.opts[r.correct].v)}</small></div>`).join("")}</section>`;
+}
+$("start").onclick=begin;$("uid").addEventListener("keydown",e=>{if(e.key==="Enter")begin()});
+const unfinished=Object.entries(attempts).find(([k,v])=>v.status==="inprogress");
+if(unfinished){let [key,a]=unfinished;quiz={id:a.id,key,start:a.start,idx:0,answers:a.answers,qs:a.qs};if(left()<=0)finish(true);else render()}
+</script></body></html>
