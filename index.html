@@ -18,64 +18,70 @@ input[type=text]{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:
 </style>
 </head>
 <body><main class="wrap">
-<header class="hero"><div style="font-size:12px;letter-spacing:2px">TECHNICAL KNOWLEDGE SERIES · VLSI × AI</div><h1>Qualcomm Technical Challenge</h1><div>Think fast. Think technically. Prove your knowledge.</div><p>10 Questions · 5 Minutes · 50 Question Pool</p></header>
+<header class="hero"><div style="font-size:12px;letter-spacing:2px">TECHNICAL KNOWLEDGE SERIES · VLSI × AI</div><h1>Qualcomm SoC SVE Technical Challenge</h1><div>Think fast. Think technically. Prove your knowledge.</div><p>10 Questions · 5 Minutes · 50 Question Pool</p></header>
 <div id="app">
-<section class="panel"><h2>Welcome, Engineer!</h2><p class="muted">Enter your Qualcomm ID to begin. You will receive 10 randomly selected questions from a pool of 50.</p><label><b>Qualcomm ID</b><input id="uid" type="text" maxlength="80" placeholder="Enter your Qualcomm ID"></label><div id="err" class="error"></div><button class="primary" id="start" style="width:100%;margin-top:15px">Start Challenge →</button></section>
-<section class="panel"><b>Challenge rules</b><p class="muted">10 randomly selected questions · Four options per question · 1 point per correct answer · 5-minute countdown · Automatic submission at zero · One attempt per ID on this browser.</p></section>
+<section class="panel"><h2>Welcome, Engineer!</h2><p class="muted">Enter your Qualcomm ID to begin. You will receive 10 randomly selected questions.</p><label><b>Qualcomm ID</b><input id="uid" type="text" maxlength="80" placeholder="Enter your Qualcomm ID"></label><div id="err" class="error"></div><button class="primary" id="start" style="width:100%;margin-top:15px">Start Challenge →</button></section>
+<section class="panel"><b>Challenge rules</b><p class="muted">10 randomly selected questions · Four options per question · 1 point per correct answer · 5-minute countdown · Automatic submission at zero · One attempt per ID is permitted.</p></section>
 </div></main>
 <script>
 const BANK = [
-["What does RTL stand for?",["Register Transfer Level","Real Time Logic","Run Time Language","Register Timing Loop"],0,"Digital Design"],
-["Which gate outputs 1 only when all inputs are 1?",["OR","XOR","AND","NOR"],2,"Digital Design"],
-["What is the primary purpose of a flip-flop?",["Store one bit","Amplify a signal","Generate a clock","Convert analog to digital"],0,"Digital Design"],
-["Which Verilog construct is commonly used for combinational logic?",["always_ff","always_comb","initial","posedge"],1,"RTL"],
-["What does setup time specify?",["Stability after clock edge","Minimum data stability before clock edge","Clock pulse width","Time between resets"],1,"Timing"],
-["What is hold time?",["Minimum data stability after active clock edge","Maximum circuit delay","Clock-to-Q delay","Reset recovery"],0,"Timing"],
-["What is metastability?",["Temporary uncertain state of a storage element","Permanent short circuit","Clock frequency mismatch","Synthesis error"],0,"Timing"],
-["Which circuit commonly synchronizes an asynchronous single-bit input?",["Single inverter","Two-flip-flop synchronizer","Ripple counter","Multiplexer"],1,"CDC"],
-["What does FSM stand for?",["Fast State Module","Finite State Machine","Frequency Switching Mode","Full System Memory"],1,"Digital Design"],
-["Which modeling style describes intended hardware behavior?",["Behavioral modeling","Physical layout","Transistor modeling","Floorplanning"],0,"RTL"],
-["What is the purpose of static timing analysis?",["Check timing constraints without simulation vectors","Measure temperature","Verify software","Calculate transistor size"],0,"Timing"],
-["What does STA stand for?",["Static Timing Analysis","Signal Transfer Architecture","Standard Test Application","System Timing Alignment"],0,"Timing"],
-["Which action can reduce dynamic power?",["Increase switching activity","Reduce supply voltage","Increase clock frequency","Add transitions"],1,"Low Power"],
-["Dynamic power is approximately proportional to:",["Activity × capacitance × voltage squared × frequency","Voltage × resistance","Current × resistance","Capacitance divided by voltage"],0,"Low Power"],
-["What is clock gating used for?",["Reduce unnecessary clock switching","Increase memory capacity","Fix hold violations","Generate reset"],0,"Low Power"],
-["What is the primary purpose of a PLL?",["Generate a clock at a desired frequency and phase relationship","Store configuration","Perform synthesis","Convert parallel data to serial"],0,"Clocking"],
-["What is the primary function of a DLL?",["Adjust clock phase using a controlled delay line","Generate packets","Store clock configuration","Perform frequency division only"],0,"Clocking"],
-["What does a multiplexer do?",["Select one of multiple inputs","Store data permanently","Generate a clock","Detect parity only"],0,"Digital Design"],
-["What does a decoder do?",["Convert encoded input into selected output lines","Combine clocks","Store a word","Amplify signals"],0,"Digital Design"],
-["What is pipelining in processor design?",["Divide processing into stages to improve throughput","Remove all registers","Reduce instruction count to zero","Increase memory latency"],0,"Architecture"],
-["What is cache memory primarily used for?",["Reduce average data access latency","Replace the CPU","Increase DRAM refresh rate","Generate interrupts"],0,"Architecture"],
-["What does SRAM stand for?",["Static Random Access Memory","Sequential Read Access Memory","Synchronous Random Access Module","Static Register Array Memory"],0,"Memory"],
-["Which statement about DRAM is correct?",["It stores data using capacitors and requires refresh","It never needs refresh","It is always faster than SRAM","It stores data only in flip-flops"],0,"Memory"],
-["What is the role of a memory controller?",["Manage communication between processor and memory","Generate AI models","Control brightness only","Perform transistor placement"],0,"Memory"],
-["LPDDR primarily targets:",["Low-power mobile and embedded applications","High-voltage motors","Optical communication","Mechanical storage"],0,"Memory"],
-["What is 2n prefetch in DRAM?",["The internal array transfers two data units per external transfer unit","DRAM uses two clock pins","Two ranks always operate together","Memory refreshes twice per cycle"],0,"Memory"],
-["What is bank interleaving?",["Distribute accesses across banks to improve parallelism","Combine power supplies","Reduce memory cells","Encode parity"],0,"Memory"],
-["What is the primary purpose of ECC memory?",["Detect and potentially correct data errors","Increase clock frequency","Reduce chip area","Replace address decoding"],0,"Memory"],
-["What does AXI stand for?",["Advanced eXtensible Interface","Automated eXternal Interrupt","Advanced eXecution Instruction","Asynchronous eXchange Input"],0,"Interfaces"],
-["Which AMBA interface is designed for simple, low-bandwidth peripheral access?",["AXI","APB","ACE","CHI"],1,"Interfaces"],
-["What is DMA used for?",["Transfer data with reduced CPU involvement","Generate CPU instructions","Replace cache","Perform clock recovery"],0,"Architecture"],
-["What is an arbiter in digital design?",["Select a requester for a shared resource","Convert analog signals","Store instructions","Generate reset"],0,"Architecture"],
-["What is a crossbar switch?",["A fabric connecting multiple inputs to multiple outputs","A memory cell","A clock divider","A scan chain"],0,"Architecture"],
-["What is a scan chain used for?",["Improve controllability and observability during manufacturing test","Increase cache size","Reduce supply voltage","Synchronize clocks"],0,"DFT"],
-["What is ATPG?",["Automatic Test Pattern Generation","Advanced Timing Pulse Generator","Automated Transistor Placement Grid","Analog Test Processing Group"],0,"DFT"],
-["What is a semiconductor PDK?",["Process Design Kit with technology-specific design information","Processor debugging kernel","Power delivery clock","Package data key"],0,"Physical Design"],
-["What is floorplanning?",["Planning placement of major blocks and macros on a chip","Writing RTL tests","Generating clock pulses","Programming a microcontroller"],0,"Physical Design"],
-["What is clock tree synthesis?",["Building a clock distribution network","Generating test vectors","Designing an instruction set","Creating memory contents"],0,"Physical Design"],
-["What is IR drop?",["Voltage drop in the power distribution network due to current flow","Clock phase error","Instruction register overflow","Increase in signal frequency"],0,"Physical Design"],
-["What is crosstalk in VLSI?",["Unwanted coupling between neighboring signal wires","Memory refresh","Reset sequence","Compilation warning"],0,"Physical Design"],
-["What is machine learning?",["Systems learning patterns from data","Manually writing every output","Semiconductor fabrication","Memory addressing"],0,"AI"],
-["Which ML type uses labeled training data?",["Unsupervised learning","Supervised learning","Reinforcement learning only","Unlabeled clustering"],1,"AI"],
-["What is overfitting?",["Learning training data too specifically and generalizing poorly","Having no parameters","Being unable to learn","Always predicting the mean"],0,"AI"],
-["What is the purpose of a loss function?",["Measure prediction error during training","Increase clock speed","Store weights permanently","Generate labels"],0,"AI"],
-["What does a neural network consist of?",["Interconnected computational units arranged in layers","Only database tables","Only decision trees","Memory banks"],0,"AI"],
-["What is an activation function used for?",["Introduce non-linearity into a neural network","Store input data","Reduce memory refresh","Synchronize clocks"],0,"AI"],
-["A GPU is particularly effective at:",["Highly parallel computations","Only sequential file operations","Replacing every CPU function","Managing DRAM refresh alone"],0,"AI Hardware"],
-["What is quantization in AI inference?",["Represent model values with lower numerical precision","Increase training labels","Remove every network layer","Convert a model into a database"],0,"AI Hardware"],
-["What is the main benefit of neural network pruning?",["Remove less important weights to reduce model complexity","Increase parameters","Make all weights identical","Eliminate training data"],0,"AI Hardware"],
-["What is an NPU designed to accelerate?",["Neural network and AI workloads","Mechanical processing","Disk formatting","Display refresh timing"],0,"AI Hardware"]
+["How many states does the JTAG TAP controller state machine have?",["8","16","12","32"],1,"Debug & Trace"],
+["RUMI (FPGA-based pre-silicon platform) is primarily used for:",["Gate-level timing sign-off","Early software and firmware bring-up before silicon","Analog block characterization","Manufacturing test pattern generation"],1,"Emulation"],
+["Compared to silicon, RUMI typically runs at:",["The same frequency","10× faster","Significantly lower clock frequency (5–50 MHz)","Variable frequency matching the workload"],2,"Emulation"],
+["ZQ calibration in LPDDR5 is performed to:",["Calibrate output driver and ODT impedance","Set the refresh rate","Program burst length mode registers","Train read DQ timing"],0,"Memory"],
+["On a RUMI platform, PHY blocks (USB, PCIe, MIPI) are typically:",["Fully emulated in RTL","Replaced by analog models","Replaced by stub or loopback models","Bypassed entirely"],2,"Emulation"],
+["The JTAG IR (Instruction Register) is used to:",["Store the device JTAG ID","Control TCK frequency","Reset the SoC","Select which data register is active"],3,"Debug & Trace"],
+["CPR (Core Power Reduction) dynamically adjusts:",["Supply voltage to the minimum needed for correct operation","Clock gating efficiency","Leakage by raising threshold voltage","Power gating for unused blocks"],0,"Power"],
+["A software driver validated on RUMI fails on silicon. The most likely reason is:",["The driver binary is incompatible with the compiler","JTAG interface is different on silicon","RUMI uses a different instruction set","Timing-dependent behavior not exercised at RUMI's lower clock frequency"],3,"Emulation"],
+["RUMI does NOT model:",["Register interfaces","Interrupt routing","Analog behavior and precise signal integrity","Memory-mapped peripherals"],2,"Emulation"],
+["A CDC violation passes simulation but fails in silicon. The most likely cause is:",["Incorrect reset polarity","Wrong scan chain ordering","Missing clock enable","Synchronizer MTBF too low for the actual operating frequency"],3,"Clock & Reset"],
+["Write leveling in LPDDR4/5 calibrates:",["DQ-to-DQS read timing","Command/address timing","DQS-to-CK skew on the write path","VREF level for differential signaling"],2,"Memory"],
+["In a RUMI bring-up flow, which subsystem is typically brought up first?",["AOSS/power management and boot subsystem","Camera ISP","Modem","GPU"],0,"Emulation"],
+["In Lauterbach TRACE32, the command 'd.s' is used to:",["Display symbols","Start a trace capture","Write a value to a memory or register address","Step over one instruction"],2,"Debug & Trace"],
+["The key difference between RUMI and Palladium emulation is:",["RUMI supports more gates","Palladium is a dedicated emulation appliance; RUMI is a custom FPGA board for pre-silicon SW validation","Palladium cannot run real software","RUMI provides gate-level accuracy"],1,"Emulation"],
+["SECDED ECC for a 64-bit data word requires how many check bits?",["6","10","16","8"],3,"Memory"],
+["On RUMI, a peripheral that works in simulation fails to respond. The first check is:",["Recompile the FPGA bitstream","Check the PCB trace lengths","Verify the clock and reset are properly reaching the peripheral block","Increase the simulation timeout"],2,"Emulation"],
+["The critical sequence during power collapse validation is:",["Voltage drop → clock gating → scan enable","Reset assert → power gate close → clock stop","Clock gate → isolation enable → power gate close → retention save","Clock frequency reduction → voltage drop → power gate open"],2,"Power"],
+["The ETM (Embedded Trace Macrocell) primarily:",["Provides JTAG boundary scan","Monitors supply voltage","Generates manufacturing test patterns","Captures real-time instruction trace from a CPU"],3,"Debug & Trace"],
+["Zebu emulation differs from Palladium primarily in:",["Zebu only supports ARM cores","Zebu does not support virtual probes","Its underlying FPGA architecture and partitioning methodology","Zebu requires gate-level netlists"],2,"Emulation"],
+["tRFC increases with DRAM density because:",["More data pins increase bus turnaround","Higher capacitance slows row activation","More ranks require longer arbitration","Larger arrays take longer to complete a refresh cycle"],3,"Memory"],
+["In FPGA-based emulation, 'compile time' refers to:",["Time to synthesize, place, and route the design onto FPGA fabric","Time to run the testbench","Time to synthesize RTL to gates in simulation","Time to load the bitstream onto the board"],0,"Emulation"],
+["An AXI DECERR response indicates:",["The accessed address maps to no valid slave","The slave detected a data parity error","The burst length was exceeded","The slave is temporarily busy"],0,"Bus Protocol"],
+["In QDSS, the STM (System Trace Macrocell) allows:",["CPU instruction trace capture","Software on any subsystem to write timestamped trace messages","Waveform compression","JTAG chain selection"],1,"Debug & Trace"],
+["A 'speed bridge' in emulation is used to:",["Interface the slow emulator clock domain with a real-speed external device","Increase the emulator clock frequency","Convert JTAG signals to SWD","Synchronize two emulator boards"],0,"Emulation"],
+["Bank groups in LPDDR5 improve performance by:",["Operating at lower voltage","Storing ECC check bits","Supporting burst chop","Allowing shorter CAS-to-CAS turnaround between groups"],3,"Memory"],
+["Transaction-based acceleration (TBA) in emulation replaces:",["The testbench with hardware","A slow RTL block with a high-level software model","Clock generation logic","The emulator with a simulator"],1,"Emulation"],
+["Voltage droop is caused by:",["A sudden increase in current demand causing a transient voltage drop","Gradual degradation over chip lifetime","Calibration offset in the voltage regulator","Difference between nominal and minimum supply"],0,"Power"],
+["A crash dump shows the PC stuck in an infinite loop. The first debug step is:",["Disassemble code at that PC and examine register state","Re-flash firmware","Increase watchdog timeout","Disable all interrupts"],0,"Debug & Trace"],
+["Virtual probes in emulation allow signal observation:",["Only at chip I/O pins","Only during scan test mode","Using a physical oscilloscope","Without recompiling the emulation image"],3,"Emulation"],
+["Read DQ centering training finds:",["Best sampling point for read DQ relative to read DQS","Optimal write DQS-to-CK alignment","VREF for write operations","On-die termination for the data bus"],0,"Memory"],
+["Reset de-assertion must be synchronous to the clock to:",["Reduce power consumption","Prevent flip-flops from capturing an indeterminate state","Allow scan testing","Meet hold time on the reset path"],1,"Clock & Reset"],
+["The primary reason emulation cannot catch all silicon bugs is:",["Emulators have fewer logic gates than silicon","Emulators do not support multi-core designs","Emulators do not model analog effects, timing, or process variation","Emulators cannot run real operating systems"],2,"Emulation"],
+["SWD (Serial Wire Debug) vs JTAG for ARM Cortex-M:",["SWD supports ETM trace natively","SWD uses fewer pins (2 vs 4+)","SWD has higher bandwidth","SWD enables multi-core debug"],1,"Debug & Trace"],
+["A 'CA parity error' in LPDDR4 indicates:",["A data bit was corrupted on read","A refresh command was missed","ZQ calibration failed","A command/address bit was received incorrectly by the DRAM"],3,"Memory"],
+["In a RUMI setup, JTAG is used to:",["Debug and control the emulated SoC subsystems","Program the FPGA bitstream","Measure clock frequencies","Configure the speed bridge"],0,"Emulation"],
+["In retention flops, the 'save' operation before power collapse:",["Writes flop state to external DRAM","Transfers state to a low-leakage shadow latch that stays powered","Asserts scan enable to capture state","Flushes the pipeline to a known state"],1,"Power"],
+["A QDSS funnel is used to:",["Distribute ATB clock to trace sources","Filter duplicate trace packets","Compress trace data","Merge multiple ATB streams into one output"],3,"Debug & Trace"],
+["When porting a driver from RUMI to silicon, which parameter almost always needs adjustment?",["Register addresses","Interrupt numbers","Timeout and delay values calibrated to RUMI's lower clock rate","DMA buffer sizes"],2,"Emulation"],
+["The primary benefit of rank interleaving is:",["Reducing address pin count","Overlapping access latencies across ranks to improve bandwidth","Mirroring data for redundancy","Lowering refresh overhead"],1,"Memory"],
+["A 'hybrid emulation' setup is used when:",["Real hardware peripherals are connected to the emulated SoC","Two emulator vendors are used simultaneously","Simulation and formal verification run in parallel","Digital and analog simulation are combined"],0,"Emulation"],
+["In APB, the SETUP phase is:",["The phase where the slave drives read data","The idle state between transfers","The phase where PREADY is asserted","The first cycle where address and control are presented before transfer"],3,"Bus Protocol"],
+["CPR compensates for aging (NBTI/HCI) by:",["Increasing clock frequency","Reducing leakage current","Tracking actual silicon speed and adjusting voltage accordingly","Lowering the operating temperature"],2,"Power"],
+["On a RUMI platform, what typically limits the maximum achievable clock frequency?",["The RTL design complexity","FPGA routing and timing constraints","The number of subsystems instantiated","The testbench complexity"],1,"Emulation"],
+["The AXI4 AxCACHE field primarily affects:",["Burst type selection","Cacheability and buffering behavior in the interconnect","Number of outstanding transactions","Security domain of the transaction"],1,"Bus Protocol"],
+["In Palladium emulation, 'co-modeling' refers to:",["Combining RTL with C/C++ behavioral models","Running two emulators in parallel","Using two different EDA tools simultaneously","Modeling both power and timing together"],0,"Emulation"],
+["Fuse provisioning during bring-up programs:",["Failing memory row repairs only","Manufacturing test patterns","The fuse controller register interface","Chip identity, security keys, speed bins, and feature enables"],3,"Bring-up"],
+["The purpose of 'incremental compile' in emulation is to:",["Add more FPGAs to the emulation platform","Compile only changed RTL modules to reduce turnaround time","Increase the emulation clock frequency","Generate additional debug probes"],1,"Emulation"],
+["The difference between HWIO_OUT and HWIO_OUTM is:",["HWIO_OUTM writes only masked bits; HWIO_OUT writes the full register","HWIO_OUTM is for JTAG access only","They are identical; HWIO_OUTM is deprecated","HWIO_OUT reads before writing; HWIO_OUTM does not"],0,"Bring-up"],
+["In RUMI-based bring-up, a subsystem that works on RUMI but fails on silicon is most likely due to:",["Different register addresses between RUMI and silicon","Incorrect firmware binary format","Analog/PHY behavior not modeled on RUMI","JTAG chain configuration difference"],2,"Emulation"],
+["A processor fails to execute past the first few instructions after reset. The most likely cause is:",["Firmware image is too large","Debug interface is not connected","Watchdog timer has expired","Reset vector points to an invalid or unmapped address"],3,"Bring-up"],
+["Which is a key limitation of FPGA-based emulation compared to silicon?",["No support for analog, timing, or process variation effects","Cannot run real operating systems","Does not support multi-core designs","Cannot model more than 10M gates"],0,"Emulation"],
+["A 'golden register' checklist during bring-up is used to:",["Measure register access latency","Verify all registers can be written and read back","Confirm critical registers hold expected reset values before software runs","Identify registers needing special access sequences"],2,"Bring-up"],
+["A power-on reset (POR) circuit ensures:",["Correct power supply sequencing order","Software watchdog reset functionality","Brown-out detection during normal operation","Chip stays in reset until all supplies reach valid levels"],3,"Power"],
+["In a Qualcomm SoC, AOSS (Always-On SubSystem) manages:",["Audio DSP processing","Power management and sleep/wake sequencing","Camera ISP pipeline","Modem baseband processing"],1,"Bring-up"],
+["XO (Crystal Oscillator) bring-up is the first step because:",["XO is only needed for Bluetooth","All PLLs derive their output from XO; no PLL-dependent subsystem works without it","XO drives the display refresh","XO is used only during manufacturing test"],1,"Bring-up"]
 ];
+
 const KEY="qualcomm_challenge_attempts_v1";let attempts={};try{attempts=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 let quiz=null,tick=null;
 const app=document.getElementById("app"),$=id=>document.getElementById(id);
@@ -111,7 +117,7 @@ function finish(auto){
  let score=0,duration=Math.min(300,Math.floor((Date.now()-quiz.start)/1000));
  let review=quiz.qs.map((q,i)=>{let correct=q.opts.findIndex(o=>o.ok),sel=quiz.answers[i];if(sel!==null&&q.opts[sel].ok)score++;return {q:BANK[q.i][0],opts:q.opts,correct,sel}});
  attempts[quiz.key]={status:"completed",id:quiz.id,score,duration,auto,finished:Date.now()};save();quiz=null;
- app.innerHTML=`<section class="panel" style="text-align:center"><div style="font-size:38px">${score>=8?"🏆":score>=5?"🎯":"📘"}</div><h2>Challenge completed!</h2><p class="muted">${auto?"Time expired. Your quiz was automatically submitted.":"Your answers were submitted successfully."}</p><div style="font-size:48px;font-weight:bold">${score}<small style="font-size:20px"> / 10</small></div><p>${score*10}% score</p><div class="grid"><div class="stat"><small>TIME TAKEN</small><h2>${time(duration)}</h2></div><div class="stat"><small>CORRECT</small><h2>${score}/10</h2></div></div><p class="muted">Participant: ${esc(attempts[review.length?Object.keys(attempts).find(k=>attempts[k].id===review[0]?.id):""]?.id||"")}</p><p class="muted">Your attempt is locked on this browser.</p></section>
+ app.innerHTML=`<section class="panel" style="text-align:center"><div style="font-size:38px">${score>=8?"🏆":score>=5?"🎯":"📘"}</div><h2>Challenge completed!</h2><p class="muted">${auto?"Time expired. Your quiz was automatically submitted.":"Your answers were submitted successfully."}</p><div style="font-size:48px;font-weight:bold">${score}<small style="font-size:20px"> / 10</small></div><p>${score*10}% score</p><div class="grid"><div class="stat"><small>TIME TAKEN</small><h2>${time(duration)}</h2></div><div class="stat"><small>CORRECT</small><h2>${score}/10</h2></div></div><p class="muted">Participant: ${esc(attempts[review.length?Object.keys(attempts).find(k=>attempts[k].id===review[0]?.id):""]?.id||"")}</p><p class="muted">Your attempt is locked on this browser.</p><button class="secondary" style="margin-top:12px" onclick="location.reload()">Exit</button></section>
  <section class="panel"><h3>Answer review</h3>${review.map((r,i)=>`<div style="padding:12px 0;border-top:1px solid #dce3ec"><b>${i+1}. ${esc(r.q)}</b><p style="color:${r.sel===r.correct?"#16845b":"#b91c1c"}">${r.sel===null?"Not answered":r.sel===r.correct?"✓ Correct":"✕ Incorrect"}</p><small class="muted">Correct answer: ${String.fromCharCode(65+r.correct)}. ${esc(r.opts[r.correct].v)}</small></div>`).join("")}</section>`;
 }
 $("start").onclick=begin;$("uid").addEventListener("keydown",e=>{if(e.key==="Enter")begin()});
